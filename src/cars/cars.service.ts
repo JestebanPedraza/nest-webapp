@@ -8,24 +8,12 @@ import { UpdateCarDto } from './dto/update-car.dto';
 export class CarsService {
 
     private cars: Car[] = [
-        {
-            id: uuid(),
-            make: 'Toyota',
-            model: 'Camry',
-            year: 2020,
-        },
-        {
-            id: uuid(),
-            make: 'Honda',
-            model: 'Civic',
-            year: 2019,
-        },
-        {
-            id: uuid(),
-            make: 'Ford',
-            model: 'Mustang',
-            year: 2021,
-        },
+        // {
+        //     id: uuid(),
+        //     brand: 'Toyota',
+        //     model: 'Camry',
+        //     year: 2020,
+        // },
     ];
 
     findAll() {
@@ -69,5 +57,9 @@ export class CarsService {
         const car = this.findById(id);
         if(!car) throw new NotFoundException(`Car with id ${id} not found`);
         this.cars = this.cars.filter(car => car.id !== id);
+    }
+
+    fillCarsWithSeedData(cars: Car[]) {
+        this.cars = cars;
     }
 }

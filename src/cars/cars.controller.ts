@@ -3,6 +3,7 @@ import { CarsService } from './cars.service';
 import { CreateCarDto } from './dto/create-car.dto';
 import { UpdateCarDto } from './dto/update-car.dto';
 import { UUIDTypes } from 'uuid';
+import { Car } from './interfaces/car.interface';
 
 
 @Controller('cars')
